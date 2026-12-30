@@ -14,7 +14,11 @@ export const useAuthStore = defineStore('auth', () => {
 
   const isAuthenticated = computed(() => !!token.value)
 
-  const defaultLandingPath = computed(() => (user.value?.role === 'student' ? '/portal' : '/dashboard'))
+  const defaultLandingPath = computed(() => {
+    if (user.value?.role === 'student') return '/portal'
+    if (user.value?.role === 'admin' || user.value?.role === 'teacher') return '/dashboard'
+    return '/profile'
+  })
 
   function hasPermission(permission: string): boolean {
     return (user.value?.permissions as string[] | undefined)?.includes(permission) ?? false
@@ -31,7 +35,6 @@ export const useAuthStore = defineStore('auth', () => {
         user.value = null
         localStorage.removeItem('token')
         clearAuthToken()
-        router.push('/login')
       }
     }
   }

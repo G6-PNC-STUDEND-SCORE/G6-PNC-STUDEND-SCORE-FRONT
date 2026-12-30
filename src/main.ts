@@ -18,6 +18,7 @@ app.use(i18n)
 
 const authStore = useAuthStore()
 
-authStore.ensureReady().finally(() => {
-  app.mount('#app')
-})
+// Mount immediately so a slow or unavailable API cannot leave the whole page
+// blank while the auth store checks a persisted token.
+app.mount('#app')
+void authStore.ensureReady()
