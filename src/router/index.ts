@@ -20,6 +20,12 @@ router.beforeEach(async (to) => {
     await authStore.ensureReady()
   }
 
+  // A stored token can be expired or invalid. init() clears it; allow the
+  // current public auth page through instead of redirecting recursively.
+  if (!authStore.isAuthenticated) {
+    return isLoginRoute ? true : '/login'
+  }
+
   if (isLoginRoute) {
     return authStore.defaultLandingPath
   }
@@ -27,7 +33,8 @@ router.beforeEach(async (to) => {
   const allowedRoles = to.meta.roles
   const userRole = authStore.user?.role as 'admin' | 'teacher' | 'student' | undefined
   if (allowedRoles && !(userRole && allowedRoles.includes(userRole))) {
-    return authStore.defaultLandingPath
+    const landingPath = authStore.defaultLandingPath
+    return to.path === landingPath ? '/profile' : landingPath
   }
 
   return true
