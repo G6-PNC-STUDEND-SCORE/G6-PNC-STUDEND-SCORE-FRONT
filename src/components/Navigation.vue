@@ -139,7 +139,7 @@ import logoSrc from '@/assets/images/pnc-logo.png'
 import {
   LayoutDashboard, Users, BookOpen, UserCheck,
   GraduationCap, ClipboardList, FileText, History,
-  User, Shield, LogOut, X, ChevronLeft, ChevronRight,
+  User, Shield, Layers, LogOut, X, ChevronLeft, ChevronRight,
 } from '@lucide/vue'
 import type { Component } from 'vue'
 
@@ -196,6 +196,7 @@ const navLinks = computed<NavLink[]>(() => {
   const links: NavLink[] = [
     { to: '/dashboard', label: t('nav.dashboard'), icon: LayoutDashboard },
     { to: '/classes', label: t('nav.classes'), icon: Users, permission: 'view-classes' },
+    { to: '/generations', label: 'Generations', icon: Layers, permission: 'view-generations' },
     { to: '/subjects', label: t('nav.subjects'), icon: BookOpen, permission: 'view-subjects' },
     { to: '/teachers', label: t('nav.teachers'), icon: UserCheck, permission: 'view-teachers' },
     { to: '/students', label: t('nav.students'), icon: GraduationCap, permission: 'view-students' },
