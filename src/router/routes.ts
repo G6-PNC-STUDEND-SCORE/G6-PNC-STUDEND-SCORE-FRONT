@@ -50,6 +50,12 @@ export const routes: RouteRecordRaw[] = [
         meta: { roles: ['admin', 'teacher'] },
       },
       {
+        path: 'generations',
+        name: 'generations',
+        component: () => import('@/views/generations/GenerationsPage.vue'),
+        meta: { roles: ['admin', 'teacher'] },
+      },
+      {
         path: 'subjects',
         name: 'subject',
         component: () => import('@/views/SubjectPage.vue'),
